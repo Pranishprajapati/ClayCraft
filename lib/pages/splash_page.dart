@@ -78,10 +78,11 @@ class _SplashScreenState extends State<SplashScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
-                          Icons.spa_outlined,
-                          size: 38,
-                          color: terracotta,
+                        Image.asset(
+                          'assets/images/logo.png',
+                          width: 75,
+                          height: 75,
+                          fit: BoxFit.contain,
                         ),
                         const SizedBox(height: 12),
                         const Text(
