@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -111,9 +111,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  darkBrown.withOpacity(0.42),
-                  darkBrown.withOpacity(0.70),
-                  darkBrown.withOpacity(0.96),
+                  darkBrown.withValues(alpha: 0.42),
+                  darkBrown.withValues(alpha: 0.70),
+                  darkBrown.withValues(alpha: 0.96),
                 ],
               ),
             ),
@@ -222,10 +222,13 @@ class _LoginScreenState extends State<LoginScreen> {
       decoration: BoxDecoration(
         color: ivory,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: Colors.white.withOpacity(0.9), width: 1.2),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.9),
+          width: 1.2,
+        ),
         boxShadow: [
           BoxShadow(
-            color: darkBrown.withOpacity(0.10),
+            color: darkBrown.withValues(alpha: 0.10),
             blurRadius: 28,
             offset: const Offset(0, 12),
           ),
@@ -371,7 +374,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 backgroundColor: terracotta,
                 foregroundColor: Colors.white,
                 elevation: 4,
-                shadowColor: terracotta.withOpacity(0.25),
+                shadowColor: terracotta.withValues(alpha: 0.25),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),

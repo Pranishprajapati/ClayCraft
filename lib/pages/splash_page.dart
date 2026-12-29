@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -11,15 +13,22 @@ class _SplashScreenState extends State<SplashScreen> {
   static const Color cream = Color(0xFFF8F3EB);
   static const Color darkBrown = Color(0xFF49352A);
   static const Color terracotta = Color(0xFFB76E50);
+  Timer? _navigationTimer;
 
   @override
   void initState() {
     super.initState();
 
-    Future.delayed(const Duration(seconds: 3), () {
+    _navigationTimer = Timer(const Duration(seconds: 3), () {
       if (!mounted) return;
       Navigator.pushReplacementNamed(context, '/onboarding');
     });
+  }
+
+  @override
+  void dispose() {
+    _navigationTimer?.cancel();
+    super.dispose();
   }
 
   @override
@@ -46,7 +55,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 colors: [
                   Colors.transparent,
                   Colors.transparent,
-                  Colors.black.withOpacity(0.75),
+                  Colors.black.withValues(alpha: 0.75),
                 ],
                 stops: const [0.0, 0.55, 1.0],
               ),
@@ -64,12 +73,14 @@ class _SplashScreenState extends State<SplashScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(22),
                     decoration: BoxDecoration(
-                      color: cream.withOpacity(0.94),
+                      color: cream.withValues(alpha: 0.94),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: terracotta.withOpacity(0.35)),
+                      border: Border.all(
+                        color: terracotta.withValues(alpha: 0.35),
+                      ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.12),
+                          color: Colors.black.withValues(alpha: 0.12),
                           blurRadius: 18,
                           offset: const Offset(0, 6),
                         ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -221,7 +221,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     vertical: 9,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: cream.withOpacity(0.94),
+                                    color: cream.withValues(alpha: 0.94),
                                     borderRadius: BorderRadius.circular(30),
                                   ),
                                   child: Text(
@@ -246,7 +246,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     vertical: 8,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.black.withOpacity(0.35),
+                                    color: Colors.black.withValues(alpha: 0.35),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Text(
@@ -311,7 +311,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     color: lightBrown,
                                     borderRadius: BorderRadius.circular(18),
                                     border: Border.all(
-                                      color: terracotta.withOpacity(0.10),
+                                      color: terracotta.withValues(alpha: 0.10),
                                     ),
                                   ),
                                   child: Row(

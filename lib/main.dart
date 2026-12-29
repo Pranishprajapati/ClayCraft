@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'pages/splash_page.dart';
-import 'pages/onboarding_page.dart';
-import 'pages/login_page.dart';
-import 'pages/signup_page.dart';
 import 'pages/dashboard_page.dart';
+import 'pages/login_page.dart';
+import 'pages/onboarding_page.dart';
+import 'pages/signup_page.dart';
+import 'pages/splash_page.dart';
 
 void main() {
   runApp(const ClayCraftApp());
@@ -29,7 +29,7 @@ class ClayCraftApp extends StatelessWidget {
         '/onboarding': (context) => const OnboardingScreen(),
         '/login': (context) => const LoginScreen(),
         '/signup': (context) => const SignupScreen(),
-        '/dashboard': (context) => const DashboardScreen(),
+        '/dashboard': (context) => const DashboardPage(),
       },
     );
   }
