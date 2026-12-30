@@ -10,9 +10,9 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  static const Color cream = Color(0xFFF8F3EB);
-  static const Color darkBrown = Color(0xFF49352A);
+  static const Color cream = Color(0xFFFAF6EF);
   static const Color terracotta = Color(0xFFB76E50);
+
   Timer? _navigationTimer;
 
   @override
@@ -37,163 +37,182 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background image
+          // BACKGROUND IMAGE
           Image.asset(
             'assets/images/splash_screen.jpg',
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
-              return const ColoredBox(color: cream);
+              return const ColoredBox(color: Color(0xFF49352A));
             },
           ),
 
-          // Dark gradient at the bottom
+          // DARK GRADIENT FOR TEXT VISIBILITY
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.transparent,
-                  Colors.transparent,
-                  Colors.black.withValues(alpha: 0.75),
+                  const Color(0xFF241811).withValues(alpha: 0.60),
+                  const Color(0xFF241811).withValues(alpha: 0.12),
+                  const Color(0xFF241811).withValues(alpha: 0.35),
+                  const Color(0xFF241811).withValues(alpha: 0.85),
                 ],
-                stops: const [0.0, 0.55, 1.0],
+                stops: const [0.0, 0.35, 0.65, 1.0],
               ),
             ),
           ),
 
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 25),
+              padding: const EdgeInsets.fromLTRB(25, 22, 25, 22),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // TOP BRANDING PANEL
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(22),
-                    decoration: BoxDecoration(
-                      color: cream.withValues(alpha: 0.94),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: terracotta.withValues(alpha: 0.35),
+                  // TOP BRANDING
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Image.asset(
+                        'assets/images/logo.png',
+                        height: 75,
+                        width: 75,
+                        fit: BoxFit.contain,
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.12),
-                          blurRadius: 18,
-                          offset: const Offset(0, 6),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'CLAYCRAFT',
+                              style: TextStyle(
+                                color: cream,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 3,
+                                shadows: [
+                                  Shadow(
+                                    color: Colors.black87,
+                                    blurRadius: 8,
+                                    offset: Offset(1, 2),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              'THE ART OF HANDMADE',
+                              style: TextStyle(
+                                color: cream,
+                                fontSize: 9,
+                                letterSpacing: 2,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Image.asset(
-                          'assets/images/logo.png',
-                          width: 75,
-                          height: 75,
-                          fit: BoxFit.contain,
-                        ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'CLAYCRAFT',
-                          style: TextStyle(
-                            fontSize: 30,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 4,
-                            color: darkBrown,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Container(
-                          height: 3,
-                          width: 60,
-                          decoration: BoxDecoration(
-                            color: terracotta,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                        const SizedBox(height: 15),
-                        const Text(
-                          'Crafted with Earth,\nMade with Love.',
-                          style: TextStyle(
-                            fontSize: 19,
-                            height: 1.4,
-                            fontWeight: FontWeight.w700,
-                            color: darkBrown,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        const Text(
-                          'Discover the beauty of handmade '
-                          'stoneware and timeless ceramic art.',
-                          style: TextStyle(
-                            fontSize: 14,
-                            height: 1.6,
-                            color: darkBrown,
-                          ),
-                        ),
-                      ],
+                      ),
+                    ],
+                  ),
+
+                  // TAGLINE DIRECTLY BELOW BRANDING
+                  const SizedBox(height: 30),
+
+                  Container(
+                    height: 3,
+                    width: 48,
+                    decoration: BoxDecoration(
+                      color: terracotta,
+                      borderRadius: BorderRadius.circular(5),
                     ),
                   ),
 
-                  // INTRODUCTION BELOW THE PANEL
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 18),
 
                   const Text(
-                    'Every piece tells a story.',
+                    'Every piece\ntells a story.',
                     style: TextStyle(
-                      fontSize: 19,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: cream,
+                      fontSize: 36,
+                      height: 1.18,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.7,
                       shadows: [
                         Shadow(
-                          color: Colors.black,
-                          blurRadius: 8,
+                          color: Colors.black87,
+                          blurRadius: 10,
                           offset: Offset(1, 2),
                         ),
                       ],
                     ),
                   ),
 
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 14),
 
                   const Text(
-                    'Bringing handmade artistry closer to you.',
+                    'Crafted with Earth, Made with Love.',
                     style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.white,
-                      shadows: [Shadow(color: Colors.black, blurRadius: 6)],
+                      color: cream,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      shadows: [Shadow(color: Colors.black87, blurRadius: 6)],
                     ),
                   ),
 
-                  // PUSH LOADING INDICATOR TO BOTTOM
+                  const SizedBox(height: 9),
+
+                  Text(
+                    'Discover the beauty of handmade\n'
+                    'stoneware and timeless ceramic artistry.',
+                    style: TextStyle(
+                      color: cream.withValues(alpha: 0.95),
+                      fontSize: 12,
+                      height: 1.6,
+                      shadows: const [
+                        Shadow(color: Colors.black87, blurRadius: 6),
+                      ],
+                    ),
+                  ),
+
+                  // ONLY THE LOADING SECTION IS PUSHED TO THE BOTTOM
                   const Spacer(),
 
-                  const Center(
-                    child: SizedBox(
-                      height: 25,
-                      width: 25,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0, end: 1),
+                          duration: const Duration(seconds: 3),
+                          builder: (context, value, child) {
+                            return ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: LinearProgressIndicator(
+                                value: value,
+                                minHeight: 3,
+                                backgroundColor: cream.withValues(alpha: 0.30),
+                                valueColor: const AlwaysStoppedAnimation<Color>(
+                                  terracotta,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: 15),
+                      const Text(
+                        'WELCOME',
+                        style: TextStyle(
+                          color: cream,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 2,
+                        ),
+                      ),
+                    ],
                   ),
 
-                  const SizedBox(height: 12),
-
-                  const Center(
-                    child: Text(
-                      'LOADING YOUR EXPERIENCE',
-                      style: TextStyle(
-                        fontSize: 10,
-                        letterSpacing: 2,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),
